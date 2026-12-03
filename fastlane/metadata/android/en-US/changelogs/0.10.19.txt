@@ -1,0 +1,2 @@
+- Added director tag to movie detail screens in both Jellyfin library and Seerr discover views.
+- Made director tags clickable in Jellyfin movie details to open the director's profile page.
