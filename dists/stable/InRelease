@@ -1,0 +1,38 @@
+-----BEGIN PGP SIGNED MESSAGE-----
+Hash: SHA256
+
+Architectures: amd64
+Codename: stable
+Components: main
+Date: Thu, 03 Dec 2026 14:59:13 +0000
+Label: JAPHEFLIX
+Origin: JAPHEFLIX
+Suite: stable
+MD5Sum:
+ 2b9db8d857cbb4bd12329c17d45abaf9              681 main/binary-amd64/Packages
+ 949e32999797375559d65b2d28ace9e1              479 main/binary-amd64/Packages.gz
+SHA1:
+ 105fd1cef0a411db7006922488e8be6549165813              681 main/binary-amd64/Packages
+ 9ad36daa9d96657a84df99e5cfc0e553fb8ac9b4              479 main/binary-amd64/Packages.gz
+SHA256:
+ 39362b7b8526bea476a313eca84ec0dc50ba950854cca85c00da9a9bc29fd07a              681 main/binary-amd64/Packages
+ d3da00d4b0635bacac08bcd2d85bd23c3ff28459a7780607fbb8fd5be529dcfd              479 main/binary-amd64/Packages.gz
+SHA512:
+ ff3a41ebb4769d9ce063cf9e001b63a846ccba1c35457d9c05641b26baa9574548bb38ba3ad9a48a05e06fb3f04b33fdffb2ac58013e9bcc66093a6a2cf15d34              681 main/binary-amd64/Packages
+ 0b444dfce1cb579d5d92cf073e4a58228ca7424162b30377155d1ddadd83de8579648cd6cf14828248c960964d02206bc0a7129bf82b1e924a12ae1796545b5c              479 main/binary-amd64/Packages.gz
+-----BEGIN PGP SIGNATURE-----
+
+iQIzBAEBCAAdFiEEtriRzXf3QbQaknzK5BSrVBK27xUFAmsRg8EACgkQ5BSrVBK2
+7xVssg/5Af5/E5mnV2qJMV0BhfITrFd5SyVge8LRNqYd3EztdDbaMfcqSbAc9rHN
+fHSnYHZuezzdLuzuazHn0sbrP/OInFZj6g/tb+PNUn49wONkrCB7+kznTzaf8rQd
+r3K3Fv4e3DWYYkViYbUog9LhxYsn8EEc4m/+i7JeDUInD3RjsaVdYCj91jDzoulN
+F12YXMTbISA9IsRLHWf2Cte26aV6y/52HmYw995ZgaJ2LABVzOVdvrCObCKfRvDL
+op9BQBYnzpCEIBj1ycMhv7RyZI5+xv15CWqJ+0DvvKmTwswDUL8EGvQXwQv40tiA
+UetdUE2qlzdd28BxWnDcc/iaCMht8RanRuxbiuO/DUSjnPVEZxn6WV8LGIsE4SRG
+J7PX2/O5OhTOL3a1BETzoc772+FvmbTf/eXQV1gYpNo1N1LzjbO+DtGeK85UVQ/o
+LqXVF3phTKOTOyswb9Mzmw7htGM7mggHp2qpNQ0mOdDMcc2q/hITCJ99zaP6AcLr
+VtMQzFUez6DY2vzVsocoIXnQJA1AqsHzwPaE/2/AGjqYD/w58RCggz3mNyFV/p2Q
+DRH+8S9funb2RgX8DXlVP8HNnC1ORbfSptstnmumT27rbTzeiAqeQfdU9TbaF4l/
+REhra5RUkvNwnQJpOij8jcJHJ2H8kifDX4tFuZbL8U97oCXj/J8=
+=3eWg
+-----END PGP SIGNATURE-----
