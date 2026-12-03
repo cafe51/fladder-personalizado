@@ -194,6 +194,11 @@ class SeerrDetailsScreen extends ConsumerWidget {
                     communityRating: state.voteAverage,
                     additionalLabels: [
                       if (currentPoster.type == SeerrMediaType.movie) ...[
+                        for (final director in state.directors.take(3))
+                          SimpleLabel(
+                            icon: IconsaxPlusBold.user,
+                            label: Text("${context.localized.director(1)}: ${director.name.trim()}"),
+                          ),
                         if (state.releaseDate != null && state.releaseDate!.isNotEmpty)
                           SimpleLabel(
                             icon: IconsaxPlusBold.video_play,

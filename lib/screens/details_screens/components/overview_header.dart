@@ -14,6 +14,7 @@ import 'package:fladder/screens/shared/media/components/media_header.dart';
 import 'package:fladder/screens/shared/media/components/small_detail_widgets.dart';
 import 'package:fladder/theme.dart';
 import 'package:fladder/util/adaptive_layout/adaptive_layout.dart';
+import 'package:fladder/util/focus_provider.dart';
 import 'package:fladder/util/humanize_duration.dart';
 import 'package:fladder/util/list_padding.dart';
 import 'package:fladder/util/localization_helper.dart';
@@ -464,12 +465,14 @@ class SimpleLabel extends StatelessWidget {
   final Widget? label;
   final Color? color;
   final Color? iconColor;
+  final VoidCallback? onTap;
   const SimpleLabel({
     this.icon,
     this.iconWidget,
     this.label,
     this.color,
     this.iconColor,
+    this.onTap,
     super.key,
   });
 
@@ -477,7 +480,7 @@ class SimpleLabel extends StatelessWidget {
   Widget build(BuildContext context) {
     final backgroundColor = (color ?? Theme.of(context).colorScheme.surfaceBright)
         .harmonizeWith(Theme.of(context).colorScheme.primaryContainer);
-    return Container(
+    final content = Container(
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
       decoration: BoxDecoration(
         borderRadius: FladderTheme.smallShape.borderRadius,
@@ -505,6 +508,14 @@ class SimpleLabel extends StatelessWidget {
           ],
         ),
       ),
+    );
+    if (onTap == null) {
+      return content;
+    }
+    return FocusButton(
+      onTap: onTap,
+      borderRadius: FladderTheme.smallShape.borderRadius,
+      child: content,
     );
   }
 }

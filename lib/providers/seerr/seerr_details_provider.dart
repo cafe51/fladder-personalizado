@@ -278,6 +278,16 @@ abstract class SeerrDetailsModel with _$SeerrDetailsModel {
 
   bool get isTv => mediaType == SeerrMediaType.tvshow;
 
+  List<Person> get directors {
+    final seenNames = <String>{};
+    return people.where((person) {
+      if (person.role.toLowerCase().trim() != 'director') return false;
+      final normalizedName = person.name.trim().toLowerCase();
+      if (normalizedName.isEmpty) return false;
+      return seenNames.add(normalizedName);
+    }).toList();
+  }
+
   bool? get hasRequestPermission {
     final user = currentUser;
     if (user == null) return null;
