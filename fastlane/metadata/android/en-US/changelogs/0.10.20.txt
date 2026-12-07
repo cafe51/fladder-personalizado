@@ -1,0 +1,2 @@
+- Redirected the navigation menu Search button and global search shortcut directly to Seerr Discover search when Seerr is configured (falling back to local library search otherwise).
+- Preserved local library search via individual library entries in the navigation menu and the Favorites filter button.
