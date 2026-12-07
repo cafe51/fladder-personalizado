@@ -1,0 +1,19 @@
+Architectures: amd64
+Codename: stable
+Components: main
+Date: Mon, 07 Dec 2026 16:26:29 +0000
+Label: JAPHEFLIX
+Origin: JAPHEFLIX
+Suite: stable
+MD5Sum:
+ 90f5d800cea6f2971f3b94d9c15820a1              681 main/binary-amd64/Packages
+ 41f780a1443fa534f97e70857e1cbb47              477 main/binary-amd64/Packages.gz
+SHA1:
+ 6a784f47417278c63f36500ffff519a1fdb888f5              681 main/binary-amd64/Packages
+ 1af38002bd8500ab4e70139b102bcbb0997c5a61              477 main/binary-amd64/Packages.gz
+SHA256:
+ 88ee8e3e301aba456a0042b1b6b93855bf7dadd56e361d2e6250b241e002e0bd              681 main/binary-amd64/Packages
+ acec0320cbcfafc85106b78c867b07e398c831014e65eae02385528768692e5e              477 main/binary-amd64/Packages.gz
+SHA512:
+ 5c818c1b9585a29422b309d095fa150f1173f4f19b50a78b075787499d8e4c2e92d77365434ad827dd6168bc028dae648bb8e2cd0383a1ed529a6b0c2c418642              681 main/binary-amd64/Packages
+ befaae9c8fa95ac62c8731271ff8170e8ca532d86a8dc14ecdec64385ebf54cc3ed4ce50d1832a40541813f5f841ba45413f7b2dd59d862426fff79ebaf5d7ac              477 main/binary-amd64/Packages.gz
