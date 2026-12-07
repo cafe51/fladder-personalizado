@@ -5,8 +5,10 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'package:fladder/models/settings/client_settings_model.dart';
 import 'package:fladder/providers/settings/client_settings_provider.dart';
+import 'package:fladder/providers/user_provider.dart';
 import 'package:fladder/routes/auto_router.gr.dart';
 import 'package:fladder/screens/shared/fladder_notification_overlay.dart';
+import 'package:fladder/seerr/seerr_models.dart';
 import 'package:fladder/util/focus_helper.dart';
 import 'package:fladder/util/input_handler.dart';
 import 'package:fladder/util/localization_helper.dart';
@@ -39,7 +41,12 @@ class GlobalHotkeys extends ConsumerWidget {
             return true;
           case GlobalHotKeys.search:
             if (inputFocused) return false;
-            context.navigateTo(LibrarySearchRoute());
+            final seerrAuthenticated = ref.read(userProvider)?.seerrCredentials?.isConfigured ?? false;
+            if (seerrAuthenticated) {
+              context.navigateTo(SeerrSearchRoute(mode: SeerrSearchMode.search));
+            } else {
+              context.navigateTo(LibrarySearchRoute());
+            }
             return true;
           case GlobalHotKeys.closeWindow:
             Future.microtask(() async {

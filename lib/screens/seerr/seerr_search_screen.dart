@@ -74,6 +74,22 @@ class _SeerrSearchScreenState extends ConsumerState<SeerrSearchScreen> {
     });
   }
 
+  @override
+  void didUpdateWidget(covariant SeerrSearchScreen oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (widget.mode != oldWidget.mode && widget.mode != null) {
+      WidgetsBinding.instance.addPostFrameCallback((_) async {
+        if (!mounted) return;
+        final notifier = ref.read(seerrSearchProvider.notifier);
+        await notifier.setSearchModeWithoutSubmit(widget.mode!);
+        if (widget.yearGte != null) {
+          notifier.setYearRangeWithoutSubmit(minYear: widget.yearGte);
+        }
+        await notifier.submit();
+      });
+    }
+  }
+
   void _onScroll() {
     if (!ref.read(seerrSearchProvider).canLoadMore) return;
     if (_isNearBottom(scrollController.position)) {

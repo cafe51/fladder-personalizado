@@ -8,11 +8,13 @@ import 'package:iconsax_plus/iconsax_plus.dart';
 import 'package:fladder/models/collection_types.dart';
 import 'package:fladder/models/settings/client_settings_model.dart';
 import 'package:fladder/providers/settings/client_settings_provider.dart';
+import 'package:fladder/providers/user_provider.dart';
 import 'package:fladder/providers/views_provider.dart';
 import 'package:fladder/routes/auto_router.dart';
 import 'package:fladder/routes/auto_router.gr.dart';
 import 'package:fladder/screens/metadata/refresh_metadata.dart';
 import 'package:fladder/screens/shared/animated_fade_size.dart';
+import 'package:fladder/seerr/seerr_models.dart';
 import 'package:fladder/theme.dart';
 import 'package:fladder/util/adaptive_layout/adaptive_layout.dart';
 import 'package:fladder/util/fladder_image.dart';
@@ -428,6 +430,9 @@ class _SideNavigationRail extends ConsumerState<SideNavigationRail> {
   }
 
   AdaptiveFab actionButton(BuildContext context) {
+    final seerrAuthenticated = ref.watch(
+      userProvider.select((user) => user?.seerrCredentials?.isConfigured ?? false),
+    );
     return ((widget.currentIndex >= 0 && widget.currentIndex < widget.destinations.length)
             ? widget.destinations[widget.currentIndex].floatingActionButton
             : null) ??
@@ -435,7 +440,13 @@ class _SideNavigationRail extends ConsumerState<SideNavigationRail> {
           context: context,
           title: context.localized.search,
           key: const Key("Search"),
-          onPressed: () => context.router.navigate(LibrarySearchRoute()),
+          onPressed: () {
+            if (seerrAuthenticated) {
+              context.router.navigate(SeerrSearchRoute(mode: SeerrSearchMode.search));
+            } else {
+              context.router.navigate(LibrarySearchRoute());
+            }
+          },
           child: const Icon(IconsaxPlusLinear.search_normal_1),
         );
   }

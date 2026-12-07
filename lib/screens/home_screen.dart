@@ -116,6 +116,12 @@ class HomeScreen extends ConsumerWidget {
     final seerrAuthenticated = ref.watch(
       userProvider.select((user) => user?.seerrCredentials?.isConfigured ?? false),
     );
+    final PageRouteInfo searchRoute;
+    if (seerrAuthenticated) {
+      searchRoute = SeerrSearchRoute(mode: SeerrSearchMode.search);
+    } else {
+      searchRoute = LibrarySearchRoute();
+    }
     final destinations = HomeTabs.values
         .map((e) {
           switch (e) {
@@ -136,7 +142,7 @@ class HomeScreen extends ConsumerWidget {
                   context: context,
                   title: context.localized.search,
                   key: Key(e.name.capitalize()),
-                  onPressed: () => context.router.navigate(LibrarySearchRoute()),
+                  onPressed: () => context.router.navigate(searchRoute),
                   child: const Icon(IconsaxPlusLinear.search_normal_1),
                 ),
               );
@@ -208,7 +214,7 @@ class HomeScreen extends ConsumerWidget {
                   context: context,
                   title: context.localized.search,
                   key: Key(e.name.capitalize()),
-                  onPressed: () => context.router.navigate(LibrarySearchRoute()),
+                  onPressed: () => context.router.navigate(searchRoute),
                   child: const Icon(IconsaxPlusLinear.search_status),
                 ),
               );
