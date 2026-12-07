@@ -789,7 +789,11 @@ jobs:
       - build-linux
       - create_release
     runs-on: ubuntu-latest
-    if: needs.fetch-info.outputs.build_type == 'release'
+    if: |
+      always() &&
+      needs.fetch-info.outputs.build_type == 'release' &&
+      needs.build-linux.result == 'success' &&
+      needs.create_release.result == 'success'
     permissions:
       contents: write
     steps:
